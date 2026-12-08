@@ -20,19 +20,19 @@ resources:
         # 1. Camada Landing (3 séries em paralelo)
         - task_key: landing_selic
           notebook_task:
-            notebook_path: ./01_ingestao_landing
+            notebook_path: ./01_ingestao_landing.ipynb
             base_parameters:
               codigo_serie: "432"
 
         - task_key: landing_ipca
           notebook_task:
-            notebook_path: ./01_ingestao_landing
+            notebook_path: ./01_ingestao_landing.ipynb
             base_parameters:
               codigo_serie: "433"
 
         - task_key: landing_dolar
           notebook_task:
-            notebook_path: ./01_ingestao_landing
+            notebook_path: ./01_ingestao_landing.ipynb
             base_parameters:
               codigo_serie: "1"
 
@@ -41,7 +41,7 @@ resources:
           depends_on:
             - task_key: landing_selic
           notebook_task:
-            notebook_path: ./02_bronze
+            notebook_path: ./02_bronze.ipynb
             base_parameters:
               codigo_serie: "432"
 
@@ -49,7 +49,7 @@ resources:
           depends_on:
             - task_key: landing_ipca
           notebook_task:
-            notebook_path: ./02_bronze
+            notebook_path: ./02_bronze.ipynb
             base_parameters:
               codigo_serie: "433"
 
@@ -57,7 +57,7 @@ resources:
           depends_on:
             - task_key: landing_dolar
           notebook_task:
-            notebook_path: ./02_bronze
+            notebook_path: ./02_bronze.ipynb
             base_parameters:
               codigo_serie: "1"
 
@@ -68,11 +68,11 @@ resources:
             - task_key: bronze_ipca
             - task_key: bronze_dolar
           notebook_task:
-            notebook_path: ./03_silver
+            notebook_path: ./03_silver.ipynb
 
         # 4. Camada Gold (depende da Silver)
         - task_key: gold_indicadores
           depends_on:
             - task_key: silver_series_limpa
           notebook_task:
-            notebook_path: ./04_gold
+            notebook_path: ./04_gold.ipynb
